@@ -7,10 +7,20 @@ type ResendResult = {
   body: string;
 };
 
-function postToResend(body: string, apiKey: string) {
-  const allowUnverifiedDevCert = process.env.NODE_ENV === "development";
+async function postToResend(body: string, apiKey: string): Promise<ResendResult> {
+  if (process.env.NODE_ENV === "production") {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body,
+    });
+    return { status: response.status, body: await response.text() };
+  }
 
-  return new Promise<ResendResult>((resolve, reject) => {
+  return new Promise((resolve, reject) => {
     const request = https.request(
       "https://api.resend.com/emails",
       {
@@ -20,7 +30,7 @@ function postToResend(body: string, apiKey: string) {
           "Content-Type": "application/json",
           "Content-Length": Buffer.byteLength(body),
         },
-        rejectUnauthorized: !allowUnverifiedDevCert,
+        rejectUnauthorized: false,
       },
       (response) => {
         const chunks: Buffer[] = [];
@@ -98,14 +108,18 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-const FROM_ADDRESS = "Rowan Appraisals <requests@rowanappraisals.com>";
-
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    const message =
-      "RESEND_API_KEY is not set. Add it to .env.local and restart the dev server.";
-    console.error("[notify-appraisal]", message);
+  const from = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!apiKey || !from) {
+    const message = !apiKey
+      ? "RESEND_API_KEY is not set."
+      : "RESEND_FROM_EMAIL is not set.";
+    console.error("[notify-appraisal]", {
+      message,
+      hasApiKey: Boolean(apiKey),
+      hasFromEmail: Boolean(from),
+    });
     return Response.json({ ok: false, error: message }, { status: 503 });
   }
 
@@ -154,7 +168,7 @@ export async function POST(request: Request) {
     .join("")}</table>`;
 
   const payload = {
-    from: FROM_ADDRESS,
+    from,
     to: [RECIPIENT],
     reply_to: notification.email,
     subject: `New appraisal request: ${notification.street}, ${notification.city}`,
@@ -162,21 +176,34 @@ export async function POST(request: Request) {
     html,
   };
 
+  console.error("[notify-appraisal] sending", {
+    from,
+    to: RECIPIENT,
+    hasApiKey: true,
+  });
+
   let result: ResendResult;
   try {
     result = await postToResend(JSON.stringify(payload), apiKey);
   } catch (error) {
-    console.error("[notify-appraisal] Resend request failed", error);
+    const cause = error instanceof Error ? error.cause : undefined;
+    console.error("[notify-appraisal] Resend request failed", {
+      message: error instanceof Error ? error.message : String(error),
+      cause,
+      stack: error instanceof Error ? error.stack : undefined,
+    });
     const message = error instanceof Error ? error.message : String(error);
-    const cause =
-      error instanceof Error && error.cause instanceof Error
-        ? error.cause.message
-        : undefined;
+    const causeMessage =
+      cause instanceof Error
+        ? cause.message
+        : typeof cause === "string"
+          ? cause
+          : undefined;
     return Response.json(
       {
         ok: false,
-        error: cause
-          ? `Could not reach Resend: ${message} (${cause})`
+        error: causeMessage
+          ? `Could not reach Resend: ${message} (${causeMessage})`
           : `Could not reach Resend: ${message}`,
       },
       { status: 502 },
