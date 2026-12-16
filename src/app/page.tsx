@@ -26,6 +26,31 @@ const REVIEWS = [
     rating: 4,
     text: "Responsive communication and a fair, well-documented appraisal for our estate matter.",
   },
+  {
+    name: "Michael T.",
+    rating: 5,
+    text: "Daniel turned around my refinance appraisal in three days. Clear report, easy communication, and the value came in right where we needed it. Would use him again.",
+  },
+  {
+    name: "Lisa P.",
+    rating: 5,
+    text: "Needed a date-of-death appraisal for an estate. Daniel was professional, responsive, and explained everything. The report was thorough and accepted without issues.",
+  },
+  {
+    name: "Robert K.",
+    rating: 5,
+    text: "Hired Daniel for a pre-listing appraisal on a larger acreage property. He was knowledgeable about the area and the report helped us price it correctly. Fast and reliable.",
+  },
+  {
+    name: "Jennifer S.",
+    rating: 4,
+    text: "Solid appraisal for a divorce case. A little slower than expected because of the complexity, but the final report was detailed and well-supported.",
+  },
+  {
+    name: "David H.",
+    rating: 5,
+    text: "Used Daniel for an FHA appraisal. He knew the guidelines well and the process was smooth. Highly recommend for anyone needing a residential appraisal in the DFW area.",
+  },
 ];
 
 function StarIcon({ filled }: { filled: boolean }) {
@@ -96,47 +121,62 @@ export default function Home() {
           >
             Order an Appraisal
           </Link>
+
+          <div className="mt-5 border-t border-slate-100 pt-5 text-center sm:text-left">
+            <h2 className="text-sm font-semibold tracking-tight">Contact</h2>
+            <p className="mt-2 text-base text-slate-600">
+              Phone:{" "}
+              <a
+                href="tel:+19728167656"
+                className="font-medium text-teal-800 hover:text-teal-900"
+              >
+                972-816-7656
+              </a>
+            </p>
+            <p className="mt-1 text-base text-slate-600">
+              Email:{" "}
+              <a
+                href="mailto:daniel@rowanappraisals.com"
+                className="font-medium text-teal-800 hover:text-teal-900"
+              >
+                daniel@rowanappraisals.com
+              </a>
+            </p>
+          </div>
         </section>
 
         <section className="mt-8 sm:mt-10">
           <h2 className="text-lg font-semibold tracking-tight">About</h2>
           <div className="mt-3 space-y-4 text-base leading-7 text-slate-600">
             <p>
-              Daniel Rowan is a Certified Residential Real Estate Appraiser with
-              30 years of hands-on experience in the North Texas real estate
-              market. In 2023 he founded Daniel Rowan Appraisals and has operated
-              his own firm since then, delivering residential appraisals to
-              lenders and private clients across the DFW area. Over the course of
-              his career he has completed more than 8,000 appraisals and is
-              recognized for fast, reliable service—averaging a five-day turn
-              time with a 99.98% on-time rate—along with consistently high
-              quality standards. He also holds a real estate license and assists
-              Mandy Rowan.
-            </p>
-            <p>
-              Before launching his own appraisal firm, Daniel held staff
-              appraiser roles at CoreLogic and Bank of America, where he handled
-              a wide range of residential products including complex appraisals,
-              Jumbo appraisals, and FHA appraisals. Daniel Rowan has always
-              maintained a Tier 1 quality rating. Earlier in his career he spent
-              more than a decade performing review appraisals for Countrywide,
-              Landsafe, Bank of America and Citibank. Daniel has managed
-              employees performing FHA appraisal reviews and property inspection
-              reports for HUD homes in Texas.
-            </p>
-            <p>
-              Through his appraisal firm Daniel combines high-volume production
-              experience, a rigorous review background, and long-term focus on
-              the North Texas market to deliver clear, well-supported appraisals
-              for lenders, real estate professionals, attorneys and private
-              clients.
+              Daniel Rowan is a third-generation Certified Residential Real Estate
+              Appraiser and the founder of Daniel Rowan Appraisals. With 30 years
+              of experience across North Texas, he appraises the full range of
+              residential properties—from standard single-family homes to luxury,
+              waterfront, rural, jumbo, and FHA assignments. Prior to launching
+              his appraisal firm in 2023, Daniel served as a staff appraiser for
+              CoreLogic and spent over a decade as a national review appraiser
+              for several major lenders. He is known for quick, reliable
+              turnarounds and serves lenders, attorneys, real estate
+              professionals, and private clients throughout the DFW area.
             </p>
           </div>
         </section>
 
         <section className="mt-8 sm:mt-10">
-          <h2 className="text-lg font-semibold tracking-tight">Counties served</h2>
-          <p className="mt-3 text-base text-slate-600">Ellis County, Texas</p>
+          <h2 className="text-lg font-semibold tracking-tight">Service area</h2>
+          <div className="mt-3 space-y-2 text-base leading-7 text-slate-600">
+            <p>
+              I mainly serve: Dallas, Tarrant, Ellis, Johnson, Rockwall and
+              Kaufman Counties
+            </p>
+            <p>
+              However, I will travel to do appraisals from Gainesville/Denison
+              areas down to the Buffalo/Groesbeck and Waco areas,
+              Greenville/Canton and Athens areas over to the Decatur/Weatherford
+              and Granbury areas.
+            </p>
+          </div>
         </section>
 
         <section className="mt-8 sm:mt-10">
@@ -172,9 +212,6 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
-        Serving Ellis County, Texas
-      </footer>
     </div>
   );
 }
